@@ -1,0 +1,65 @@
+package assignment1;
+
+public class Department {
+
+	Student[] students;
+	static int i=0;
+	public Department(int n)
+	{
+		this.students=new Student[n];
+	}
+	public void addStudent(Student s)
+	{
+		students[i]=s;
+		i++;
+	}
+	public void displayStudent()
+	{
+		for (int j=0;j<i;j++)
+		{
+
+			System.out.println(students[j].toString());
+		}
+	}
+	public double getAvgMarks()
+	{
+		double total=0;
+		for (int j=0;j<i;j++)
+		{
+			total+=students[j].getTotalMarks();
+		}
+		
+		return total/i;		
+	}
+	
+	public double getPercentage()
+	{
+		double total=0;
+		for (int j=0;j<i;j++)
+		{
+			total+=students[j].getPercentage();
+		}
+		return 0;
+	}
+	
+	public static void main(String[] args) {
+		
+		Department d =new Department(3);
+		Student s1 = new Student("AA",99);
+		Student s2 = new Student("BB",97);
+		Student s3 = new Student("BB",95);
+		
+		d.addStudent(s1);
+		d.addStudent(s2);
+		d.addStudent(s3);
+		
+		d.displayStudent();
+		
+		System.out.println("Average Marks: "+d.getAvgMarks());
+		
+		System.out.println(d.students[0].getPercentage());
+		
+		
+	}
+
+}

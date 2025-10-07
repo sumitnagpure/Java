@@ -1,0 +1,19 @@
+package assignment3;
+import assignment2.*;
+public class Insurance {
+	
+	//method accepts parameter of type vehicle
+	//it can be two wheeler or four wheeler or any sub class of vehicle
+	public void displayInsurance(Vehicle v) {
+		System.out.println("Vehicle details: "+ v);
+		System.out.println("Vehicle Insurance details: ");
+		System.out.println(v.calculateInsurance());
+	}
+	
+	//public static void main(String[] args) {
+		
+		
+
+	}
+
+

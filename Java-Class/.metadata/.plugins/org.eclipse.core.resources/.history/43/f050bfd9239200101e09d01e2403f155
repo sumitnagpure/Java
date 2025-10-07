@@ -1,0 +1,52 @@
+package assignment4;
+
+public class String_questions {
+	//	b. Count no of uppercase/lowercase/special char in a String
+	//	c. Check if String is upper case
+	//	d. Shift characters of the String to left
+	//	e. Implement equals and equalsIngoreCase methods [do not use in-built methods of String class]
+	public static void main(String[] args) {
+		String s1 = "Acts@Batch#2025";
+		CountOccurences(s1);
+		isUpper(s1);
+	}
+	private static void CountOccurences(String s) {
+		//	b. Count no of uppercase/lowercase/special char in a String
+		int lower=0;
+		int upper=0;
+		int special=0;
+		
+		char arr [] = s.toCharArray();
+		for (int i=0;i<s.length();i++){
+			char ch=s.charAt(i);
+			if (ch>='A' && ch<='Z') {
+				upper++;
+			}
+			else if ( ch>='a' && ch <='z' ) {
+				lower++;
+			}
+			else {
+				special++;
+			}
+		}
+		System.out.println(" Upper: "+upper+"\n Lower: "+lower+"\n Special: "+special);		
+	}
+	
+	private static void isUpper(String s) {
+	//	c. Check if String is upper case
+		
+	}
+	
+	private static void ShiftLeft(String s) {
+		//	d. Shift characters of the String to left
+			
+		}
+	private static void equals(String s) {
+		//	e. Implement equals and equalsIngoreCase methods [do not use in-built methods of String class]
+			
+		}
+	private static void equalsIgnoreCase(String s) {
+		//	e. Implement equals and equalsIngoreCase methods [do not use in-built methods of String class]
+			
+		}
+}

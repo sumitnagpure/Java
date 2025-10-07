@@ -1,0 +1,11 @@
+package assignment3;
+import assignment2.*;
+public class Insurance {
+
+	public static void main(String[] args) {
+		
+		
+
+	}
+
+}

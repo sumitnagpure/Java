@@ -1,0 +1,5 @@
+1, Great Gatsby, false
+2, Normal People, true
+3, Wings of Fire, false
+4, Dune, true
+5, 1984, false

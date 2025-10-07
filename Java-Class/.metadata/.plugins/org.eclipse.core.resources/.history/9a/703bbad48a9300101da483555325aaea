@@ -1,0 +1,12 @@
+package day8;
+
+public class DemoWrapper {
+	// Primitive int variable
+	int i=10;
+	
+	// Wrapper Object of Integer class
+	Integer j = Integer.valueOf(i);
+	
+	
+	
+}

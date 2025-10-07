@@ -1,0 +1,17 @@
+package day7;
+
+public class one {
+
+	public static void main(String[] args) {
+		;
+		String S1 ="hello,good,morning";
+		String S2 ="Banana";
+		
+		String [] arr = S1.split(",");
+		for (String a : arr) {
+			System.out.println(a);
+		}
+		
+	}
+
+}

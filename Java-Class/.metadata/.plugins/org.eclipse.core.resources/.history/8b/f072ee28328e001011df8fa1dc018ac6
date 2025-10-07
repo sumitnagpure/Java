@@ -1,0 +1,12 @@
+package assignment2;
+
+public class TestVehicle {
+
+	public static void main(String[] args) {
+		TwoWheeler v1 =new TwoWheeler("AZ1001","Hero","Vida V2",120000);
+
+
+		FourWheeler v2 =new FourWheeler("AZ123","Tata","Harrier",2000000);
+	}
+
+}

@@ -1,0 +1,16 @@
+package assignment2;
+
+public class Savings extends Account{
+
+	Savings(String name, double balance) {
+		super(name, balance);
+	}
+
+	public static void main(String[] args) {
+		Savings s1 = new Savings("Suresh Raina", 1000);
+		
+		System.out.println(s1.withdraw(2000));
+
+	}
+
+}

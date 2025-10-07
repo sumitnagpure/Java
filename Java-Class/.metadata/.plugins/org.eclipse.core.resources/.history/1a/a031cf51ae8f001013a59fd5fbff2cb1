@@ -1,0 +1,19 @@
+package assignment3;
+
+public class FourWheeler extends Vehicle{
+	double insurance;
+	FourWheeler(String registration_no, String make, String model, double price) {
+		super(registration_no, make, model, price);
+	}
+	public double calculateInsurance()
+	{
+		return price*0.10;
+	}
+	@Override
+	public int CalcRent(int i) {
+		// TODO Auto-generated method stub
+		return 0;
+		
+	}
+
+}

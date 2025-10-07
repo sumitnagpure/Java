@@ -1,0 +1,17 @@
+package day5;
+
+public class Contract extends Employee{
+	protected int rate;
+	protected int hrs;
+	public Contract(int id, String name, int rate, int hrs) {
+		super(id, name);
+		this.hrs=hrs;
+	}
+
+	@Override
+	public double calGross() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+}

@@ -1,0 +1,24 @@
+package day7;
+
+public class DemoExceptions {
+
+	public static void main(String[] args) {
+		;
+		int dividend=Integer.parseInt(args[0]); 
+		int divisor=Integer.parseInt(args[1]);
+		
+		int result=dividend/divisor;
+		System.out.println(result);
+		
+//		try
+//		{
+//			;
+//		}
+//		catch())
+//		{
+//			
+//		}
+
+	}
+
+}

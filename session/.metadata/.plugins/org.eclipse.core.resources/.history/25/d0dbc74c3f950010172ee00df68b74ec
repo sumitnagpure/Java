@@ -1,0 +1,48 @@
+package assignment5;
+
+import java.util.HashSet;
+
+public class Song {
+	int serialno;
+	String title;
+	HashSet<String> artists;
+	int release_year;
+	int rating;
+	
+	Song(String title, HashSet<String> artists, int release_year, int ratings){
+		this.title=title;
+	}
+	
+	
+	
+	public int getSerialno() {
+		return serialno;
+	}
+	public void setSerialno(int serialno) {
+		this.serialno = serialno;
+	}
+	public String getTitle() {
+		return title;
+	}
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	public HashSet<String> getArtists() {
+		return artists;
+	}
+	public void setArtists(HashSet<String> artists) {
+		this.artists = artists;
+	}
+	public int getRelease_year() {
+		return release_year;
+	}
+	public void setRelease_year(int release_year) {
+		this.release_year = release_year;
+	}
+	public int getRating() {
+		return rating;
+	}
+	public void setRating(int rating) {
+		this.rating = rating;
+	}
+}

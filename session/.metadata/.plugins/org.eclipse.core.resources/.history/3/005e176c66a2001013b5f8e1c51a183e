@@ -1,0 +1,7 @@
+package Exam;
+
+public class PlanNotFoundException {
+	public PlanNotFoundException(String message) {
+		super();
+	}
+}

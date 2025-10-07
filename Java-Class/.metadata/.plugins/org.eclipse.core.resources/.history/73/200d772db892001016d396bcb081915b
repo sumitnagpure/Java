@@ -1,0 +1,14 @@
+package day7;
+
+public class one {
+
+	public static void main(String[] args) {
+		;
+		String S1 ="Apple";
+		String S2 ="Banana";
+		
+		System.out.println(S1.split("App", 1));
+		
+	}
+
+}

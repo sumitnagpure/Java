@@ -1,0 +1,13 @@
+package day8;
+import java.util.*;
+
+public class DemoGenericList {
+
+	public static v	oid main(String[] args) {
+		List<Integer> lst = new ArrayList<>();
+		lst.add(100);
+		lst.add(102);
+		lst.add(103);
+		lst.add("Java");}
+
+}

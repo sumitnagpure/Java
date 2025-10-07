@@ -1,0 +1,19 @@
+package assignment5;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Calendar;
+import java.util.Set;
+
+public class Utils {
+	List<Song> songCollection;
+	Utils(){
+		songCollection = new ArrayList<Song>();
+	}
+	private void addSong(Song song) {
+		songCollection.add(s);
+		System.out.println("✅ Song added: " + song.getTitle());
+	}
+}

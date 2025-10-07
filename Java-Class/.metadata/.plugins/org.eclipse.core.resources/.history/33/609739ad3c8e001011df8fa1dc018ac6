@@ -1,0 +1,29 @@
+package assignment2;
+
+public class Current extends Account{
+	Current(String name, double balance) {
+		super(name, balance);
+	}
+
+	void withdraw(double amount)
+	{
+		if (amount>balance)
+		{
+			System.out.println("Balance is less than withdrawal amount");
+		}
+		else
+		{
+			balance-=amount;
+			System.out.println("Amount Withdrew: "+amount);
+		}
+	}
+	void deposit(int amount)
+	{
+		balance+=amount;
+		System.out.println("Amount deposited: "+amount);
+	}
+	public static void main(String[] args) {
+
+	}
+
+}

@@ -1,0 +1,16 @@
+package assignment2;
+
+public class FourWheeler extends Vehicle{
+	double insurance;
+	FourWheeler(String registration_no, String make, String model, double price) {
+		super(registration_no, make, model, price);
+	}
+	public void calculateInsurance()
+	{
+		insurance=price*0.10;
+	}
+	public double getInsurance()
+	{
+		return insurance;
+	}
+}

@@ -1,0 +1,42 @@
+package Exam;
+import java.time.LocalDate;
+import java.util.List;
+
+public class DemoFitness {
+
+    public static void main(String[] args) {
+        Fitnessutils utils = new Fitnessutils();
+
+        System.out.println("Initial plans:");
+        utils.listAll().forEach(System.out::println);
+
+        // Add a new plan
+        Fitness newPlan = new Fitness(Type.MONTHLY, LocalDate.now(), 20, LocalDate.now(), null, "GymE", 1299.0, 0f);
+        utils.addPlan(newPlan);
+        System.out.println("\nAfter adding a new plan:");
+        utils.listAll().forEach(System.out::println);
+
+        // Update availability
+        int targetId = newPlan.getId();
+        try {
+            utils.updateAvailability(targetId, 15);
+            System.out.println("\nAfter updating availability for id " + targetId + ":");
+            utils.findById(targetId).ifPresent(System.out::println);
+        } catch (PlanNotFoundException e) {
+            System.err.println(e.getMessage());
+        }
+
+        // Apply discount to inactive plans
+        List<Fitness> discounted = utils.applyDiscountForInactivePlans();
+        System.out.println("\nPlans discounted (inactive >6 months):");
+        discounted.forEach(System.out::println);
+
+        // Remove old unused plans
+        List<Fitness> removed = utils.removeOldUnusedPlans();
+        System.out.println("\nRemoved old unused plans:");
+        removed.forEach(System.out::println);
+
+        System.out.println("\nFinal plans:");
+        utils.listAll().forEach(System.out::println);
+    }
+}

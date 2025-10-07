@@ -1,0 +1,16 @@
+package assignment2;
+
+public class TwoWheeler extends Vehicle{
+	
+	TwoWheeler(String registration_no, String make, String model, double price)
+	{
+		super(registration_no, make, model, price);
+		// TODO Auto-generated constructor stub
+	}
+
+	public void calculateInsurance()
+	{
+		
+	}
+
+}

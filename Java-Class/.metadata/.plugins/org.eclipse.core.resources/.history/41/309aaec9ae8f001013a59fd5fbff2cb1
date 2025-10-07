@@ -1,0 +1,25 @@
+package assignment3;
+
+
+public class Policy {
+
+//	Develop a Policy class with method displayInsurance() that will display insurance amount for any vehicle.
+	
+// methods accepts parameter of type vehicle
+//it can accept two-wheeler or four-wheeler or any sub class of vehicle.
+
+	public void displayInsurance(Vehicle v) {
+		System.out.println("Vehicle details:"+ v);
+		System.out.println("Vehicle Insurance details: ");
+		System.out.println(v.calculateInsurance());
+	}
+	public void displayInsurance(Rentable r)
+	{
+		System.out.println("Vehicle details:"+r.toString());
+		System.out.println("Vehicle Rent details: ");
+		System.out.println(r.CalcRent(0));
+	}
+
+
+	
+}

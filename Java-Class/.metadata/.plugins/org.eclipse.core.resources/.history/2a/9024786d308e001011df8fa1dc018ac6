@@ -1,0 +1,11 @@
+package assignment2;
+
+public class Vehicle {
+	String registration_no; //MZ01T2794
+	String make; 			//Tata
+	String model; 			//Safari
+	double price;			//1500000
+	
+	public abstract void calculateInsurance();
+	
+}

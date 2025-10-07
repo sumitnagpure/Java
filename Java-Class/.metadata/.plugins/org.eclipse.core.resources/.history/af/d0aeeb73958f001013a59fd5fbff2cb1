@@ -1,0 +1,19 @@
+package day5;
+
+public class SalariedEmployee extends Employee implements TaxPayer {
+	double basic;
+	public SalariedEmployee(int id, String name, double basic) {
+		super(id, name);
+		this.basic=basic;
+	}
+	public double CalGross() {
+		double hra = basic*.40;
+		double da = basic*.15;
+		
+		return basic+hra+da;
+	}
+	
+	
+	
+
+}

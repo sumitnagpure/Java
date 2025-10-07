@@ -1,0 +1,27 @@
+package assignment4;
+// 1. For Account class
+// Implement deposit and withdraw methods
+// Identify possible exceptions and create Customer exception classes for the same
+// Display meaningful error messages
+public class Account {
+	static int count=0;
+	int acc_no;
+	String name;
+	int balance=0;
+	
+	Account(String name){
+		this.acc_no=++count;
+		this.name=name;
+		this.balance=0;
+		
+	}
+	
+	public void withdraw()
+	{
+		
+	}
+	public void deposit()
+	{
+		
+	}
+}

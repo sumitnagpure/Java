@@ -1,0 +1,11 @@
+package day12;
+
+public class DemoReflection {
+	public static void main(String[] args) {
+		Car car = new Car();
+		
+		Class c = car.getClass();
+		
+		System.out.println(c.getDeclaredField(null));
+	}
+}

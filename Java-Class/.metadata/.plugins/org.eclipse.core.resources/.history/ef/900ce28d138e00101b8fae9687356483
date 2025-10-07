@@ -1,0 +1,10 @@
+package day3;
+
+public class Base {
+	
+	static int i=10; 
+	public void test()
+	{
+		System.out.println("In Base Class");
+	}
+}

@@ -1,0 +1,53 @@
+
+	### `Song.java` (The Model Class)
+
+	| Element | Code Snippet | Notes |
+	| :--- | :--- | :--- |
+	| **Attributes** | ` java private int serialNo; private String title; private String artist; private int releaseYear; private double rating;  ` | Use **`private`** for Encapsulation. |
+	| **Constructor** | (Use `Ctrl + 1` or `Source > Generate Constructor...`) | Initialize the fields (e.g., `serialNo`, `title`, `artist`). |
+	| **Getters/Setters** | (Use `Ctrl + 1` or `Source > Generate Getters and Setters...`) | Essential for accessing/modifying private fields like `rating`. |
+	| **`toString()`** | (Use `Ctrl + 1` or `Source > Generate toString()...`) | Crucial for displaying song details easily (e.g., in CRUD read). |
+
+	### Main Manager Class (Collection Initialization)
+
+	```java
+	import java.util.ArrayList;
+	import java.util.List;
+	// ... inside your main class/method
+	List<Song> songCollection = new ArrayList<>(); 
+	```
+
+	-----
+
+	## CRUD Operations (Step 2)
+
+	### CRUD Core Logic
+
+	| Operation | Code Snippet | Notes |
+	| :--- | :--- | :--- |
+	| **Create (Add)** | `songCollection.add(new Song(...));` | Instantiate `Song` object and add to `List`. |
+	| **Read (Display)** | ` java for (Song s : songCollection) { System.out.println(s); }  ` | Relies on the **`Song.toString()`** method. |
+	| **Update (Rating)** | ` java for (Song s : songCollection) { if (s.getSerialNo() == targetNo) { s.setRating(newRating); break; } }  ` | Find by ID (`serialNo`), then use the **setter**. |
+	| **Delete (Remove)** | `songCollection.removeIf(s -> s.getSerialNo() == targetNo);` | **Lambda** for concise removal based on a condition. |
+
+	-----
+
+	## 💡 Lambda & Streams (Steps 3 & 4)
+
+	### Sorting and Filtering (Step 3)
+
+	| Operation | Code Snippet | Notes |
+	| :--- | :--- | :--- |
+	| **Sort by Title** | ` java import java.util.Comparator; songCollection.sort(Comparator.comparing(Song::getTitle));  ` | Uses a **Method Reference** (`Song::getTitle`) with the `Comparator` utility. |
+	| **Filter by Year (2025)** | ` java final int CURRENT_YEAR = 2025; List<Song> newSongs = songCollection.stream() .filter(s -> s.getReleaseYear() == CURRENT_YEAR) .collect(Collectors.toList());  ` | **`stream()`**, **`filter()`** (lambda), and **`collect()`**. |
+	| **Filter by Artist** | ` java String artist = "Taylor Swift"; List<Song> artistSongs = songCollection.stream() .filter(s -> s.getArtist().equals(artist)) .collect(Collectors.toList());  ` | Use `.equals()` for String comparison, not `==`. |
+
+	-----
+
+	### Advanced Querying (Step 4)
+
+	| Operation | Code Snippet | Notes |
+	| :--- | :--- | :--- |
+	| **Find Lowest Rating** | ` java Optional<Song> lowest = songCollection.stream() .min(Comparator.comparingDouble(Song::getRating)); lowest.ifPresent(System.out::println);  ` | `min()` returns an **`Optional`** to handle an empty list. |
+	| **Find Highest Rating** | ` java Optional<Song> highest = songCollection.stream() .max(Comparator.comparingDouble(Song::getRating)); highest.ifPresent(System.out::println);  ` | Same structure as `min()`, but uses **`max()`**. |
+	| **Display Title & Year Only** | ` java songCollection.stream() .map(s -> s.getTitle() + " (" + s.getReleaseYear() + ")") .forEach(System.out::println);  ` | **`map()`** transforms the `Song` object into a custom `String` output. |

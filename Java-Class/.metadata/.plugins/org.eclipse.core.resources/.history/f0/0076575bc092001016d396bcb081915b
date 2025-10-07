@@ -1,0 +1,16 @@
+package day7;
+
+public class NewDate {
+	
+	private int day;
+	private String month;
+	private int year;
+	public NewDate(int day, String month, int year) {
+		this.day = day;
+		this.month = month;
+		this.year = year;
+	}
+	
+	
+
+}

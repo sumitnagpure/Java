@@ -1,0 +1,11 @@
+package day3;
+
+public abstract class Employee {
+	
+	
+	public Employee()
+	{
+		
+	}
+
+}

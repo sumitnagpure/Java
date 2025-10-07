@@ -1,0 +1,10 @@
+package day7;
+
+public class NewDate {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

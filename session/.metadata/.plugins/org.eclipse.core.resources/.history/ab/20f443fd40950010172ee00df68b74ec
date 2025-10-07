@@ -1,0 +1,14 @@
+package assignment5;
+
+import java.util.List;
+import java.util.ArrayList;
+
+public class Utils {
+	List<Song> songs;
+	Utils(){
+		songs = new ArrayList<Song>();
+	}
+	private void addStudent(Song s) {
+		songs.add(s);
+	}
+}

@@ -1,0 +1,8 @@
+package assignment4;
+
+public class InsufficientBalanceException extends Exception{
+	public void getMessage(String message) {
+		super(message);
+	}
+
+}

@@ -1,0 +1,16 @@
+package assignment2;
+
+class Account {
+	int account_no;
+	String name;
+	double balance;
+	
+	void withdraw()
+	{
+		
+	}
+	void deposit()
+	{
+		
+	}
+}

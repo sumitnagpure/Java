@@ -1,0 +1,8 @@
+package day3;
+
+public class Base {
+	public void test()
+	{
+		System.out.println("In Base Class");
+	}
+}

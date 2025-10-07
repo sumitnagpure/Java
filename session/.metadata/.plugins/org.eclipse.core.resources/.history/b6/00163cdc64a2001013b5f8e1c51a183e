@@ -1,0 +1,6 @@
+package Exam;
+
+public class TypeNotFoundException extends Exception{
+	public TypeNotFound
+
+}

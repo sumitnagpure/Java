@@ -1,0 +1,9 @@
+package day12;
+
+public class Car {
+	private int regno;
+	private String model;
+	
+	public Car
+	
+}

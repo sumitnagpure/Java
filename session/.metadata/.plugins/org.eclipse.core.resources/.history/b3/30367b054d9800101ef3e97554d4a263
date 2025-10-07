@@ -1,0 +1,18 @@
+package day12;
+
+public class Car {
+	private int regno;
+	private String model;
+	
+	public Car(int regno, String model) {
+		this.regno=regno;
+		this.model=model;
+	}
+	private void privateMethod() {
+		System.out.println("This is a private method");
+	}
+	public String toString() {
+		return "Regno: "+regno+", Model: "+model;
+	}
+	
+}

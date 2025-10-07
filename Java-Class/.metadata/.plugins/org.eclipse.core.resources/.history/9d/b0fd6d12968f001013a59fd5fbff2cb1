@@ -1,0 +1,16 @@
+package day5;
+
+public class Contract extends Employee{
+
+	public Contract(int id, String name) {
+		super(id, name);
+		// TODO Auto-generated constructor stub
+	}
+
+	@Override
+	public double calGross() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+}

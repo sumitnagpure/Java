@@ -1,0 +1,9 @@
+package day7;
+
+public class DuplicateBookException extends Exception{
+	
+	public DuplicateBookException(String s) {
+		System.out.println("Exception due to "+s);
+	}
+
+}

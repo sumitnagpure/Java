@@ -1,0 +1,41 @@
+package assignment2;
+
+public class Savings extends Account{
+
+	Savings(String name, double balance) {
+		super(name, balance);
+	}
+	
+	void withdraw(double amount)
+	{
+		if (balance>=10000 || amount <100000)
+		{
+			if (amount>balance)
+			{
+				System.out.println("Balance is less than withdrawal amount");
+			}
+			else
+			{
+				balance-=amount;
+				System.out.println("Amount Withdrew: "+amount);
+			}
+		}
+		else 
+		{
+			System.out.println("Either Balance is low to proceed for savings account\nor Amount to be withdrawn is more than 1 Lakh.");
+		}
+	}
+	void deposit(int amount)
+	{
+		balance+=amount;
+		System.out.println("Amount deposited: "+amount);
+	}
+	
+	public static void main(String[] args) {
+		Savings s1 = new Savings("Suresh Raina", 10000);
+		
+		s1.withdraw(200);
+
+	}
+
+}

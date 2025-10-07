@@ -1,0 +1,13 @@
+package day7;
+
+public class Math {
+public static void divide(String [] nums) throws ArrayIndexOutOfBoundsException, NumberFormatException, ArithmeticException
+{
+		int dividend=Integer.parseInt(nums[0]); 
+		int divisor=Integer.parseInt(nums[1]);
+		
+		int result=dividend/divisor;
+		System.out.println(result);	
+		
+}
+}

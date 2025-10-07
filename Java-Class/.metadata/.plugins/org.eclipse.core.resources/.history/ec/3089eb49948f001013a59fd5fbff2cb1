@@ -1,0 +1,16 @@
+package day3;
+
+public class SalariedEmployee extends Employee {
+	double basic;
+	public SalariedEmployee(int id, String name, double basic) {
+		super(id, name);
+		this.basic=basic;
+	}
+	public double CalGross() {
+
+		return 0;
+	}
+	
+	
+
+}

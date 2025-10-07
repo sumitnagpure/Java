@@ -1,0 +1,24 @@
+package day8;
+
+public class DemoGeneric <T>{
+	
+	T obj;
+	
+	public DemoGeneric(T obj) {
+		this.obj=obj;
+	}
+	
+	public String getType() {
+//		return obj.getClass().getName();
+		return obj.getClass().getTypeName();
+	}
+	public static void main(String[] args) {
+		DemoGeneric<Integer> iobj= new DemoGeneric<Integer>(100);
+		
+		DemoGeneric<String> jobj= new DemoGeneric<String>("Java");
+		
+		System.out.println(iobj.getType());
+		System.out.println(jobj.getType());
+	}
+
+}

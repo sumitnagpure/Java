@@ -1,0 +1,16 @@
+package assignment4;
+// 1. For Account class
+// Implement deposit and withdraw methods
+// Identify possible exceptions and create Customer exception classes for the same
+// Display meaningful error messages
+public class Account {
+	
+	public void withdraw()
+	{
+		
+	}
+	public void deposit()
+	{
+		
+	}
+}

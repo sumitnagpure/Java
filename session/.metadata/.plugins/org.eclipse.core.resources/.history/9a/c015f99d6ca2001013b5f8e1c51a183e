@@ -1,0 +1,134 @@
+package Exam;
+import java.time.LocalDate;
+import java.util.InputMismatchException;
+import java.util.List;
+import java.util.Scanner;
+
+public class FitenessMain {
+
+    private static final Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        Fitnessutils utils = new Fitnessutils();
+
+        boolean running = true;
+        while (running) {
+            printMenu();
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+                switch (choice) {
+                    case 1:
+                        listAll(utils);
+                        break;
+                    case 2:
+                        addPlan(utils);
+                        break;
+                    case 3:
+                        updateAvailability(utils);
+                        break;
+                    case 4:
+                        applyDiscounts(utils);
+                        break;
+                    case 5:
+                        removeOldUnused(utils);
+                        break;
+                    case 6:
+                        System.out.println("Exiting.");
+                        running = false;
+                        break;
+                    default:
+                        System.out.println("Invalid option. Try again.");
+                }
+            } catch (NumberFormatException nfe) {
+                System.out.println("Please enter a valid number.");
+            }
+        }
+    }
+
+    private static void printMenu() {
+        System.out.println("\n--- Fitlife Admin Menu ---");
+        System.out.println("1) View all membership plans");
+        System.out.println("2) Add a new membership plan");
+        System.out.println("3) Update availability of plan");
+        System.out.println("4) Apply 40% discount to inactive 6 month old plans");
+        System.out.println("5) Remove plans created that were created one year ago with zero enrollments");
+        System.out.println("6) Exit");
+        System.out.print("Choose an option: ");
+    }
+
+    private static void listAll(Fitnessutils utils) {
+        List<Fitness> all = utils.listAll();
+        if (all.isEmpty()) {
+            System.out.println("No plans available.");
+            return;
+        }
+        all.forEach(System.out::println);
+    }
+
+    private static void addPlan(Fitnessutils utils) {
+        try {
+            System.out.print("Enter type (MONTHLY, QUARTERLY, YEARLY, PERSONAL_TRAINING): ");
+            Type type = Type.valueOf(scanner.nextLine().trim().toUpperCase());
+
+            System.out.print("Enter creation date (yyyy-MM-dd) or leave empty for today: ");
+            String dateStr = scanner.nextLine().trim();
+            LocalDate creationDate = dateStr.isEmpty() ? LocalDate.now() : LocalDate.parse(dateStr);
+
+            System.out.print("Enter available slots (number): ");
+            int slots = Integer.parseInt(scanner.nextLine().trim());
+
+            LocalDate lastUpdated = creationDate;
+
+            System.out.print("Enter last enrolled date (yyyy-MM-dd) or leave empty if none: ");
+            String enrolled = scanner.nextLine().trim();
+            LocalDate lastEnrolled = enrolled.isEmpty() ? null : LocalDate.parse(enrolled);
+
+            System.out.print("Enter gym name: ");
+            String gymName = scanner.nextLine().trim();
+
+            System.out.print("Enter price (INR): ");
+            double price = Double.parseDouble(scanner.nextLine().trim());
+
+            Fitness plan = new Fitness(type, creationDate, slots, lastUpdated, lastEnrolled, gymName, price, 0f);
+            utils.addPlan(plan);
+            System.out.println("Added plan with id: " + plan.getId());
+        } catch (IllegalArgumentException | InputMismatchException e) {
+            System.out.println("Invalid input: " + e.getMessage());
+        }
+    }
+
+    private static void updateAvailability(Fitnessutils utils) {
+        try {
+            System.out.print("Enter plan id to update: ");
+            int id = Integer.parseInt(scanner.nextLine().trim());
+            System.out.print("Enter new available slots: ");
+            int slots = Integer.parseInt(scanner.nextLine().trim());
+            utils.updateAvailability(id, slots);
+            System.out.println("Updated availability for id " + id);
+        } catch (NumberFormatException nfe) {
+            System.out.println("Please enter valid numbers.");
+        } catch (PlanNotFoundException pnfe) {
+            System.out.println(pnfe.getMessage());
+        }
+    }
+
+    private static void applyDiscounts(Fitnessutils utils) {
+        List<Fitness> discounted = utils.applyDiscountForInactivePlans();
+        if (discounted.isEmpty()) {
+            System.out.println("No plans qualified for discount.");
+        } else {
+            System.out.println("Applied discount to the following plans:");
+            discounted.forEach(System.out::println);
+        }
+    }
+
+    private static void removeOldUnused(Fitnessutils utils) {
+        List<Fitness> removed = utils.removeOldUnusedPlans();
+        if (removed.isEmpty()) {
+            System.out.println("No plans were removed.");
+        } else {
+            System.out.println("Removed plans:");
+            removed.forEach(System.out::println);
+        }
+    }
+}

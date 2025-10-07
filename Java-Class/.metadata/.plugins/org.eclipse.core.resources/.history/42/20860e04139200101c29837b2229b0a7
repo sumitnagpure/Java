@@ -1,0 +1,13 @@
+package day6;
+
+public class Stringg {
+	public static void main(String [] args) {
+		
+		String name="Hello";
+		System.out.println(name.length()); 		//Returns length of str (starts at 1)
+		System.out.println(name.charAt(1));		//Returns Char at index 2
+		System.out.println(name.indexOf('el'));	//Returns index of given ch
+		System.out.println(name.isEmpty());		//Checks whether String is empty
+		
+	}
+}

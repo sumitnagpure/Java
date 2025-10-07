@@ -1,0 +1,100 @@
+/*Q1.Scenario: Fitlife membership system where gyms offer membership plans.The Admin manages memberships and promotions
+Admin Tasks:
+1]Add aa new membership plan
+2]Update availability of plan
+3]Add a 40% discount on memberships not purchased in last 6 months
+4]Remove memberships that were created more than 1 year ago but have zero enrollments
+*/
+package Exam;
+/*Q1.Scenario: Fitlife membership system where gyms offer membership plans.The Admin manages memberships and promotions
+Admin Tasks:
+1]Add aa new membership plan
+2]Update availability of plan
+3]Add a 40% discount on memberships not purchased in last 6 months
+4]Remove memberships that were created more than 1 year ago but have zero enrollments
+*/
+
+import java.time.LocalDate;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * Represents a membership plan offered by a gym.
+ */
+public class Fitness {
+
+    private static final AtomicInteger ID_GENERATOR = new AtomicInteger(1000);
+
+    private final int id; // auto-generated unique id
+    private Type type;
+    private LocalDate creationDate;
+    private int availableSlots;
+    private LocalDate lastUpdatedDate;
+    private LocalDate lastEnrolledDate;
+    private String gymName;
+    private double price;
+    private float discount; // percentage, e.g. 40.0f
+
+    public Fitness(Type type, LocalDate creationDate, int availableSlots,
+                   LocalDate lastUpdatedDate, LocalDate lastEnrolledDate,
+                   String gymName, double price, float discount) {
+        this.id = ID_GENERATOR.getAndIncrement();
+        this.type = Objects.requireNonNull(type, "type cannot be null");
+        this.creationDate = Objects.requireNonNull(creationDate, "creationDate cannot be null");
+        this.availableSlots = availableSlots;
+        this.lastUpdatedDate = lastUpdatedDate == null ? creationDate : lastUpdatedDate;
+        this.lastEnrolledDate = lastEnrolledDate; // may be null if never enrolled
+        this.gymName = Objects.requireNonNull(gymName, "gymName cannot be null");
+        this.price = price;
+        this.discount = discount;
+    }
+
+    // Getters and setters (encapsulated)
+    public int getId() { return id; }
+    public Type getType() { return type; }
+    public void setType(Type type) { this.type = Objects.requireNonNull(type); }
+    public LocalDate getCreationDate() { return creationDate; }
+    public void setCreationDate(LocalDate creationDate) { this.creationDate = Objects.requireNonNull(creationDate); }
+    public int getAvailableSlots() { return availableSlots; }
+    public void setAvailableSlots(int availableSlots) {
+        this.availableSlots = availableSlots;
+        this.lastUpdatedDate = LocalDate.now();
+    }
+    public LocalDate getLastUpdatedDate() { return lastUpdatedDate; }
+    public LocalDate getLastEnrolledDate() { return lastEnrolledDate; }
+    public void setLastEnrolledDate(LocalDate lastEnrolledDate) { this.lastEnrolledDate = lastEnrolledDate; }
+    public String getGymName() { return gymName; }
+    public void setGymName(String gymName) { this.gymName = Objects.requireNonNull(gymName); }
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
+    public float getDiscount() { return discount; }
+    public void setDiscount(float discount) { this.discount = discount; }
+
+    @Override
+    public String toString() {
+        return "Fitness{" +
+                "id=" + id +
+                ", type=" + type +
+                ", creationDate=" + creationDate +
+                ", availableSlots=" + availableSlots +
+                ", lastUpdatedDate=" + lastUpdatedDate +
+                ", lastEnrolledDate=" + lastEnrolledDate +
+                ", gymName='" + gymName + '\'' +
+                ", price=" + price +
+                ", discount=" + discount +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Fitness fitness = (Fitness) o;
+        return id == fitness.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+}

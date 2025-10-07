@@ -1,0 +1,18 @@
+package assignment3;
+public class Admin {
+
+	Admin(){
+		
+	}
+	
+	
+	
+	public static void main(String[] args) {
+		/*
+		Create class Admin to represent admin tasks -> 
+			1.	Printing insurance amount for given vehicle 
+			2.	Create Array of vehicles and generate report that displays Insurance 		amount for each vehicle in the array  */
+		
+	}
+
+}

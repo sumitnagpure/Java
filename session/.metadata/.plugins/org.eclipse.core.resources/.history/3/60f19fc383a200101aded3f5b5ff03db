@@ -1,0 +1,5 @@
+package Exam;
+
+public enum Type {
+	MONTHLY,QUARTERLY,YEARLY,PERSONAL_TRAINING;
+}

@@ -1,0 +1,15 @@
+package assignment4;
+
+public class TestAccount {
+
+	public static void main(String[] args) {
+		;
+		try {
+			Account a = new Account("Sumit");
+			a.deposit();
+		}
+		
+
+	}
+
+}

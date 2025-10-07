@@ -1,0 +1,20 @@
+package day8;
+
+public class DemoWrapper {
+	// Primitive int variable
+	int i=10;
+	
+	// Wrapper Object of Integer class
+	//valueOf() is used to assign primitive value to (Wrapper) Integer variable.
+	Integer j = Integer.valueOf(i);
+	
+	//Integer values to primitive
+	int k=j.intValue();
+	
+	//Auto-boxing
+	
+	
+	//Auto-unboxing
+
+
+}

@@ -1,0 +1,14 @@
+package day9;
+
+public class App {
+
+	public static void main(String[] args) {
+		// 
+		
+		Student s1= new Student(5052, "Sumit", "pg-dbda", 90);
+		
+		
+
+	}
+
+}

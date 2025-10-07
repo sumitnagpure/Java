@@ -1,0 +1,11 @@
+package day5;
+
+public class Manager extends SalariedEmployee {
+	double allowance;
+	public Manager(int id, String name, double basic,double allowance) {
+		super(id, name, basic);
+		this.allowance=allowance;
+	}
+	
+
+}

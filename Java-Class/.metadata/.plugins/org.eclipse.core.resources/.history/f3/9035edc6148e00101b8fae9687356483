@@ -1,0 +1,13 @@
+package day3;
+
+public class TestInheritance {
+
+	public static void main(String[] args) {
+		Base b = new Base();
+		
+		b.test();
+		Extended1 ex1 = new Extended1();
+		ex1.test();
+	}
+
+}

@@ -1,0 +1,104 @@
+package Exam;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Optional;
+
+public class Fitnessutils {
+
+	private final List<Fitness> plans = new ArrayList<>();
+
+	public Fitnessutils() {
+		seedDefaultPlans();
+	}
+
+	// 1) Add a new membership plan
+	public void addPlan(Fitness plan) {
+		plans.add(plan);
+	}
+
+	// 2) Update availability of plan by id
+	public void updateAvailability(int id, int newSlots) throws PlanNotFoundException {
+		Fitness plan = findById(id).orElseThrow(() -> new PlanNotFoundException("Plan with id " + id + " not found"));
+		plan.setAvailableSlots(newSlots);
+	}
+
+	// 3) Add a 40% discount on memberships not purchased in last 6 months
+	public List<Fitness> applyDiscountForInactivePlans() {
+		LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
+		List<Fitness> discounted = new ArrayList<>();
+		for (Fitness p : plans) {
+			boolean alreadyDiscounted = p.getDiscount() > 0f;
+			boolean enrolledOld = p.getLastEnrolledDate() != null && p.getLastEnrolledDate().isBefore(sixMonthsAgo);
+			boolean neverEnrolledButOld = p.getLastEnrolledDate() == null && p.getCreationDate().isBefore(sixMonthsAgo);
+			if (!alreadyDiscounted && (enrolledOld || neverEnrolledButOld)) {
+				p.setDiscount(40.0f);
+				discounted.add(p);
+			}
+		}
+		return discounted;
+	}
+
+	/**
+	 * Applies discount to a specific plan by id. Throws DiscountNotApplicableException
+	 * if the plan is not eligible (i.e., was enrolled in last 6 months) or not found.
+	 */
+	public Fitness applyDiscountToPlan(int id, float discount) throws PlanNotFoundException, DiscountNotApplicableException {
+		Fitness p = findById(id).orElseThrow(() -> new PlanNotFoundException("Plan with id " + id + " not found"));
+		LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
+		if (p.getLastEnrolledDate() != null && !p.getLastEnrolledDate().isBefore(sixMonthsAgo)) {
+			throw new DiscountNotApplicableException("Plan id " + id + " was enrolled within 6 months and is not eligible for discount");
+		}
+		if (p.getDiscount() > 0f) {
+		throw new DiscountNotApplicableException("Plan id " + id + " already has a discount applied");
+		}
+		p.setDiscount(discount);
+		return p;
+	}
+
+	// 4) Remove memberships created > 1 year ago but have zero enrollments
+	public List<Fitness> removeOldUnusedPlans() {
+		LocalDate oneYearAgo = LocalDate.now().minusYears(1);
+		List<Fitness> removed = new ArrayList<>();
+		Iterator<Fitness> it = plans.iterator();
+		while (it.hasNext()) {
+			Fitness p = it.next();
+			boolean createdBefore = p.getCreationDate().isBefore(oneYearAgo);
+			boolean zeroEnrollments = p.getLastEnrolledDate() == null;
+			if (createdBefore && zeroEnrollments) {
+				removed.add(p);
+				it.remove();
+			}
+		}
+		return removed;
+	}
+
+	public Optional<Fitness> findById(int id) {
+		return plans.stream().filter(p -> p.getId() == id).findFirst();
+	}
+
+	public List<Fitness> listAll() {
+		return new ArrayList<>(plans);
+	}
+
+	private void seedDefaultPlans() {
+		// 5 default entries with varied dates and enrollments
+		plans.add(new Fitness(Type.MONTHLY, LocalDate.now().minusMonths(2), 50,
+				LocalDate.now().minusMonths(1), LocalDate.now().minusMonths(1), "GymA", 999.0, 0f));
+
+		plans.add(new Fitness(Type.QUARTERLY, LocalDate.now().minusMonths(14), 0,
+				LocalDate.now().minusMonths(4), null, "GymB", 2499.0, 0f));
+
+		plans.add(new Fitness(Type.YEARLY, LocalDate.now().minusYears(2), 0,
+				LocalDate.now().minusYears(1).minusDays(1), null, "GymC", 8999.0, 0f));
+
+		plans.add(new Fitness(Type.PERSONAL_TRAINING, LocalDate.now().minusMonths(8), 10,
+				LocalDate.now().minusMonths(), LocalDate.now().minusMonths(7), "GymA", 4999.0, 0f));
+
+		plans.add(new Fitness(Type.MONTHLY, LocalDate.now().minusMonths(7), 5,
+				LocalDate.now().minusMonths(3), LocalDate.now().minusMonths(10), "GymD", 1199.0, 0f));
+	}
+
+}

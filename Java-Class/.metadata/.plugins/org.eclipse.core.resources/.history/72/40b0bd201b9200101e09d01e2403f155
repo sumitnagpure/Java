@@ -1,0 +1,9 @@
+package assignment4;
+
+public class anagram {
+
+	public static void main(String[] args) {
+		
+	}
+
+}

@@ -1,0 +1,17 @@
+package day5;
+
+public class StringComp2 {
+	public static void main(String [] args) {
+		
+		String s="PG-";
+		String s1="DBDA";
+		
+		String s2=s1;
+		
+		s1=s+s1;
+		
+		System.out.println(s1);
+		System.out.println(s2);
+		
+	}
+}

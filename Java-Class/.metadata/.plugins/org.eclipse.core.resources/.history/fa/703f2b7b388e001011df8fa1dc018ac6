@@ -1,0 +1,30 @@
+package assignment2;
+
+class Account {
+	int account_no;
+	String name;
+	double balance;
+	
+	static int ac_no=0;
+	Account(String name,double balance)
+	{
+		this.account_no=++ac_no;
+		this.name=name;
+		this.balance=balance;
+	}
+	
+	void withdraw(int amount)
+	{
+		if (amount>balance)
+		{
+			System.out.println("Balance is less than withdrawal amount");
+		}
+		balance-=amount;
+		System.out.println("Amount Withdrew: "+amount);
+	}
+	void deposit(int amount)
+	{
+		balance+=amount;
+		System.out.println("Amount deposited: "+amount);
+	}
+}

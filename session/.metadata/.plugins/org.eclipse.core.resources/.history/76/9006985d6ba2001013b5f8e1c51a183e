@@ -1,0 +1,8 @@
+package Exam;
+
+public class DiscountNotApplicableException extends Exception{
+	public DiscountNotApplicableException(String message) {
+		super(message);
+	}
+
+}

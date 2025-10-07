@@ -1,0 +1,26 @@
+package day8;
+
+import java.util.*;
+
+public class DemoList {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		List lst = new ArrayList<>();
+		int a=100;
+		lst.add(a);
+		lst.add("Java");
+		lst.add('j');
+		lst.add(true);
+		lst.add(2.2);
+		
+		System.out.println(lst);
+		
+		lst.remove(a);
+		System.out.println(lst);
+		lst.remove("Java");
+		System.out.println(lst);
+
+	}
+
+}

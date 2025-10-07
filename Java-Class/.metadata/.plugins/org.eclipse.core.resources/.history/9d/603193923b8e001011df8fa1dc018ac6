@@ -1,0 +1,15 @@
+package assignment2;
+
+public class Current extends Account{
+	Current(String name, double balance) {
+		super(name, balance);
+	}
+
+	void withdraw(){
+		
+	}
+	public static void main(String[] args) {
+
+	}
+
+}
